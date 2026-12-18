@@ -86,9 +86,13 @@ def generate_message_without_keywords(draw):
 class TestKeywordActivation:
     """Property-based tests for keyword activation."""
     
+    def _power_md_path(self) -> Path:
+        """Get path to POWER.md inside the power directory."""
+        return Path(__file__).parent.parent / "power" / "POWER.md"
+
     def _load_power_keywords(self) -> List[str]:
         """Load keywords from POWER.md frontmatter."""
-        power_md_path = Path(__file__).parent.parent / "POWER.md"
+        power_md_path = self._power_md_path()
         
         with open(power_md_path, 'r', encoding='utf-8') as f:
             content = f.read()
@@ -124,7 +128,7 @@ class TestKeywordActivation:
     
     def test_power_md_frontmatter_structure(self):
         """Test that POWER.md has proper frontmatter structure for keyword activation."""
-        power_md_path = Path(__file__).parent.parent / "POWER.md"
+        power_md_path = self._power_md_path()
         
         with open(power_md_path, 'r', encoding='utf-8') as f:
             content = f.read()
@@ -273,7 +277,7 @@ class TestKeywordActivation:
     
     def test_keyword_documentation_consistency(self):
         """Test that documented keywords in POWER.md content match frontmatter."""
-        power_md_path = Path(__file__).parent.parent / "POWER.md"
+        power_md_path = self._power_md_path()
         
         with open(power_md_path, 'r', encoding='utf-8') as f:
             content = f.read()
